@@ -1,0 +1,173 @@
+// Real Madrid Console Experience - JavaScript
+// All content displayed in browser console only
+
+// Console styling helper function
+function logStyled(message, style = 'color: white; font-size: 14px;') {
+    console.log(`%c${message}`, style);
+}
+
+// Initialize the Real Madrid experience
+function initRealMadridExperience() {
+    // Clear console and start fresh
+    console.clear();
+    
+    // Welcome header with styling
+    console.log('%c⚽⚪ WELCOME TO REAL MADRID ⚪⚽', 
+        'color: #ffffff; font-size: 24px; font-weight: bold; text-align: center; background: linear-gradient(90deg, #000080, #ffffff); padding: 10px; border-radius: 5px;');
+    
+    console.log('%c🏆 THE MOST SUCCESSFUL CLUB IN FOOTBALL HISTORY 🏆', 
+        'color: #ffd700; font-size: 16px; font-weight: bold; text-shadow: 2px 2px 4px #000;');
+    
+    // Decorative divider
+    console.log('═══════════════════════════════════════════════════════');
+    
+    // Club Information Section
+    console.group('%c📋 CLUB INFORMATION', 'color: #4CAF50; font-size: 18px; font-weight: bold;');
+    logStyled('⚪ Full Name: Real Madrid Club de Fútbol', 'color: #ffffff; font-size: 14px;');
+    logStyled('📅 Founded: 6 March 1902 (122 years of excellence!)', 'color: #87CEEB; font-size: 14px;');
+    logStyled('🏟️ Stadium: Santiago Bernabéu Stadium (81,044 capacity)', 'color: #FFD700; font-size: 14px;');
+    logStyled('📍 Location: Madrid, Spain', 'color: #FFA500; font-size: 14px;');
+    logStyled('👑 Nicknames: Los Blancos, Los Merengues, The Royal Whites', 'color: #E6E6FA; font-size: 14px;');
+    logStyled('🎵 Club Motto: ¡Hala Madrid y nada más!', 'color: #FF69B4; font-size: 14px; font-weight: bold;');
+    console.groupEnd();
+    
+    console.log('-----------------------------------');
+    
+    // Trophy Cabinet
+    console.group('%c🏆 LEGENDARY TROPHY CABINET', 'color: #FFD700; font-size: 18px; font-weight: bold;');
+    logStyled('🌟 UEFA Champions League: 15 titles (most recent: 2022)', 'color: #4169E1; font-size: 14px; font-weight: bold;');
+    logStyled('🇪🇸 La Liga: 36 titles', 'color: #FF4500; font-size: 14px; font-weight: bold;');
+    logStyled('🏆 Copa del Rey: 20 titles', 'color: #32CD32; font-size: 14px;');
+    logStyled('🌍 FIFA Club World Cup: 5 titles', 'color: #1E90FF; font-size: 14px;');
+    logStyled('🏆 UEFA Super Cup: 5 titles', 'color: #9370DB; font-size: 14px;');
+    logStyled('⭐ Total Official Trophies: 95+', 'color: #FFD700; font-size: 16px; font-weight: bold;');
+    console.groupEnd();
+    
+    console.log('-----------------------------------');
+    
+    // Current Squad Highlights
+    console.group('%c⚽ CURRENT GALÁCTICOS', 'color: #00FF7F; font-size: 18px; font-weight: bold;');
+    
+    // Player table using console.table
+    const currentPlayers = [
+        { Name: 'Vinícius Júnior', Position: 'LW', Number: 7, Country: '🇧🇷' },
+        { Name: 'Jude Bellingham', Position: 'CM', Number: 5, Country: '🏴󠁧󠁢󠁥󠁮󠁧󠁿' },
+        { Name: 'Kylian Mbappé', Position: 'ST', Number: 9, Country: '🇫🇷' },
+        { Name: 'Luka Modrić', Position: 'CM', Number: 10, Country: '🇭🇷' },
+        { Name: 'Toni Kroos', Position: 'CM', Number: 8, Country: '🇩🇪' },
+        { Name: 'Antonio Rüdiger', Position: 'CB', Number: 22, Country: '🇩🇪' }
+    ];
+    
+    console.table(currentPlayers);
+    console.groupEnd();
+    
+    console.log('-----------------------------------');
+    
+    // Legendary Players
+    console.group('%c🌟 LEGENDARY PLAYERS OF ALL TIME', 'color: #FF1493; font-size: 18px; font-weight: bold;');
+    logStyled('👑 Cristiano Ronaldo - 451 goals (2009-2018)', 'color: #FFD700; font-size: 14px; font-weight: bold;');
+    logStyled('🎯 Raúl González - Club Legend & Captain', 'color: #87CEEB; font-size: 14px;');
+    logStyled('⚽ Zinedine Zidane - Player & Coach Extraordinaire', 'color: #DDA0DD; font-size: 14px;');
+    logStyled('🏃 Kaká - Ballon d\'Or Winner', 'color: #98FB98; font-size: 14px;');
+    logStyled('🛡️ Sergio Ramos - El Capitán', 'color: #F0E68C; font-size: 14px;');
+    logStyled('👑 Alfredo Di Stéfano - Real Madrid Icon', 'color: #FFB6C1; font-size: 14px;');
+    logStyled('⚡ Ronaldo Nazário - El Fenómeno', 'color: #20B2AA; font-size: 14px;');
+    console.groupEnd();
+    
+    console.log('-----------------------------------');
+    
+    // Dynamic Feature: Player of the Day
+    displayPlayerOfTheDay();
+    
+    console.log('-----------------------------------');
+    
+    // Fun Facts Section
+    console.group('%c🎉 AMAZING REAL MADRID FACTS', 'color: #FF6347; font-size: 18px; font-weight: bold;');
+    displayRandomFacts();
+    console.groupEnd();
+    
+    console.log('-----------------------------------');
+    
+    // Stadium Information
+    console.group('%c🏟️ SANTIAGO BERNABÉU STADIUM', 'color: #4682B4; font-size: 18px; font-weight: bold;');
+    logStyled('🏗️ Opened: 14 December 1947', 'color: #F5DEB3; font-size: 14px;');
+    logStyled('👥 Capacity: 81,044 passionate Madridistas', 'color: #F0F8FF; font-size: 14px;');
+    logStyled('🎨 Recently renovated with retractable roof!', 'color: #98FB98; font-size: 14px; font-weight: bold;');
+    logStyled('🎵 Famous for: "White Handkerchief" tradition', 'color: #FFE4E1; font-size: 14px;');
+    console.groupEnd();
+    
+    // Footer message
+    console.log('═══════════════════════════════════════════════════════');
+    console.log('%c⚪ ¡HALA MADRID Y NADA MÁS! ⚪', 
+        'color: #ffffff; font-size: 20px; font-weight: bold; background: linear-gradient(90deg, #000080, #ffffff); padding: 8px; border-radius: 3px;');
+    console.log('%c🌟 Thank you for visiting the console Bernabéu! 🌟', 
+        'color: #FFD700; font-size: 14px; font-style: italic;');
+    console.log('═══════════════════════════════════════════════════════');
+}
+
+// Dynamic Feature: Random Player of the Day
+function displayPlayerOfTheDay() {
+    const players = [
+        { name: 'Vinícius Júnior', fact: 'Scored in the 2022 Champions League Final!' },
+        { name: 'Jude Bellingham', fact: 'Youngest Englishman to score in El Clásico!' },
+        { name: 'Luka Modrić', fact: 'Ballon d\'Or winner and midfield magician!' },
+        { name: 'Kylian Mbappé', fact: 'New Galáctico signing in 2024!' },
+        { name: 'Toni Kroos', fact: 'Master of long-range passes and free kicks!' },
+        { name: 'Eder Militão', fact: 'Brazilian defensive rock!' }
+    ];
+    
+    const todayPlayer = players[Math.floor(Math.random() * players.length)];
+    
+    console.group('%c⭐ PLAYER OF THE DAY', 'color: #FF4500; font-size: 18px; font-weight: bold;');
+    logStyled(`🌟 Today's spotlight: ${todayPlayer.name}`, 'color: #FFD700; font-size: 16px; font-weight: bold;');
+    logStyled(`💫 Fun fact: ${todayPlayer.fact}`, 'color: #87CEEB; font-size: 14px;');
+    console.groupEnd();
+}
+
+// Dynamic Feature: Random Facts Generator
+function displayRandomFacts() {
+    const facts = [
+        '🏆 Real Madrid is the only club to win 5 consecutive European Cups (1956-1960)!',
+        '👑 The club was granted the "Real" (Royal) title by King Alfonso XIII in 1920!',
+        '⚪ Real Madrid has never been relegated from La Liga!',
+        '🌍 They have fans in every country around the world!',
+        '🎯 The club holds the record for most Champions League titles (15)!',
+        '💰 Real Madrid is consistently ranked as the world\'s most valuable football club!',
+        '🏃 They\'ve had players from over 50 different countries!',
+        '🎵 The club anthem "Hala Madrid" was composed in 1952!'
+    ];
+    
+    // Display 3 random facts
+    const shuffledFacts = facts.sort(() => 0.5 - Math.random()).slice(0, 3);
+    shuffledFacts.forEach((fact, index) => {
+        logStyled(`${index + 1}. ${fact}`, 'color: #98FB98; font-size: 14px;');
+    });
+}
+
+// Special console art function
+function displayConsoleLogo() {
+    console.log(`
+%c
+    ██████╗ ███████╗ █████╗ ██╗         ███╗   ███╗ █████╗ ██████╗ ██████╗ ██╗██████╗ 
+    ██╔══██╗██╔════╝██╔══██╗██║         ████╗ ████║██╔══██╗██╔══██╗██╔══██╗██║██╔══██╗
+    ██████╔╝█████╗  ███████║██║         ██╔████╔██║███████║██║  ██║██████╔╝██║██║  ██║
+    ██╔══██╗██╔══╝  ██╔══██║██║         ██║╚██╔╝██║██╔══██║██║  ██║██╔══██╗██║██║  ██║
+    ██║  ██║███████╗██║  ██║███████╗    ██║ ╚═╝ ██║██║  ██║██████╔╝██║  ██║██║██████╔╝
+    ╚═╝  ╚═╝╚══════╝╚═╝  ╚═╝╚══════╝    ╚═╝     ╚═╝╚═╝  ╚═╝╚═════╝ ╚═╝  ╚═╝╚═╝╚═════╝ 
+`, 'color: #ffffff; font-family: monospace; font-size: 8px;');
+}
+
+// Initialize when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    // Small delay for dramatic effect
+    setTimeout(() => {
+        displayConsoleLogo();
+        initRealMadridExperience();
+        
+        // Easter egg: Log a special message after 5 seconds
+        setTimeout(() => {
+            console.log('%c🎊 BONUS: You\'ve unlocked the secret Madridista badge! 🎊', 
+                'color: #FF1493; font-size: 16px; font-weight: bold; animation: blink 1s infinite;');
+        }, 5000);
+    }, 500);
+});
